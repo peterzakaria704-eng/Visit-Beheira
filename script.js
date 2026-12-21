@@ -1,257 +1,426 @@
-document.addEventListener("DOMContentLoaded", function () {
+document.addEventListener("DOMContentLoaded", () => {
+
+    /* =========================
+       1. ELEMENTS
+    ========================= */
 
     const welcomeScreen = document.getElementById("welcome-screen");
     const mainWebsite = document.getElementById("main-website");
+    const mainContent = document.getElementById("main-content");
+    const footer = document.querySelector(".site-footer");
 
-    const egyptianBtn = document.getElementById("egyptian-btn");
-    const foreignBtn = document.getElementById("foreign-btn");
+    const detailPage = document.getElementById("attraction-page");
+    const detailContent = document.getElementById("attraction-detail-content");
 
     const languageSwitch = document.getElementById("language-switch");
+    const menuToggle = document.getElementById("menu-toggle");
+    const navLinks = document.querySelector(".nav-links");
 
     let currentLanguage = "en";
-    let map = null;
+    let currentAttraction = null;
+    let videoPlayer = null;
 
+    /* =========================
+       2. IMAGE FUNCTION
+    ========================= */
 
-    // ATTRACTIONS DATA
+    const image = name =>
+        "https://commons.wikimedia.org/wiki/Special:FilePath/" +
+        encodeURIComponent(name);
+
+    /* =========================
+       3. IMAGE PATHS
+    ========================= */
+
+    const aiImages = {
+
+        "Edfina Barrage":
+            image("قناطر ادفينا.jpg"),
+
+        "Wadi El Natrun Lakes":
+            "https://behira.gov.eg/Uploads/Attractions/be803bb7-912c-44e5-995a-486b9a267860.jpg",
+
+        "Edku Salt Pans":
+            "https://behira.gov.eg/Uploads/Attractions/f7fac5cb-676e-4691-9c19-5a689fa767ab.jpg"
+
+    };
+
+    /* =========================
+       4. ARABIC NAMES
+    ========================= */
+
+    const arabicNames = {
+        "Qaitbay Citadel": "قلعة قايتباي",
+        "Rashid National Museum": "متحف رشيد القومي",
+        "Ramadan House": "منزل رمضان",
+        "Al-Qanadili House": "منزل القناديل",
+        "Al-Mizouni House": "منزل الميزوني",
+        "Hamam Azzouz": "حمام عزوز",
+        "Abu Shahin Mill": "طاحونة أبو شاهين",
+        "Edfina Barrage": "قناطر إدفينا",
+        "Abu Mandour Mosque": "مسجد أبو مندور",
+        "Al-Tawba Mosque": "مسجد التوبة",
+        "Al-Habashi Mosque": "مسجد الحبشي",
+        "Monastery of Saint Macarius": "دير الأنبا مقار",
+        "Monastery of Saint Bishoy": "دير الأنبا بيشوي",
+        "Syrian Monastery": "دير السريان",
+        "Baramus Monastery": "دير البراموس",
+        "Wadi El Natrun Lakes": "بحيرات وادي النطرون",
+        "Edku Salt Pans": "ملاحات إدكو",
+        "Nile and Mediterranean Meeting Point": "ملتقى النيل والبحر المتوسط",
+        "Damanhur Opera House": "دار أوبرا دمنهور",
+        "Rashid Historic Houses": "منازل رشيد التاريخية"
+    };
+
+    /* =========================
+       5. ATTRACTIONS DATABASE
+    ========================= */
 
     const attractions = [
 
         {
             name: "Qaitbay Citadel",
             category: "History & Heritage",
-            location: "Rashid",
-            description: "A historic fortress overlooking the Mediterranean coast."
+            location: "Rashid – Mediterranean coast",
+            arLocation: "رشيد – ساحل البحر المتوسط",
+            image: image("قلعة قايتباى بمدينة رشيد.jpg"),
+            desc: "Qaitbay Citadel is a coastal defensive fortress associated with the Mamluk period. It forms part of Rashid's strategic history and reflects the importance of the city's location near the Mediterranean Sea and the Nile.",
+            arDesc: "قلعة قايتباي حصن دفاعي ساحلي يرتبط بالعصر المملوكي، وتمثل جزءا من التاريخ الاستراتيجي لمدينة رشيد."
         },
+
         {
             name: "Rashid National Museum",
             category: "History & Heritage",
-            location: "Rashid",
-            description: "A museum preserving the history and heritage of Rashid."
+            location: "Rashid – historic centre",
+            arLocation: "رشيد – المنطقة التاريخية",
+            image: image("Rashid National Museum.jpg"),
+            desc: "The Rashid National Museum is housed in a historic residence and introduces the history of Rashid, its families and traditional life.",
+            arDesc: "يقع متحف رشيد القومي داخل منزل تاريخي، ويقدم صورة عن تاريخ رشيد وأسرها والحياة التقليدية."
         },
-        {
-            name: "Al-Amasyali House",
-            category: "History & Heritage",
-            location: "Rashid",
-            description: "A remarkable example of traditional Ottoman architecture."
-        },
+
         {
             name: "Ramadan House",
             category: "History & Heritage",
-            location: "Rashid",
-            description: "A historic house reflecting the architectural heritage of Rashid."
+            location: "Rashid – historic quarter",
+            arLocation: "رشيد – الحي التاريخي",
+            image: image("RashidRamadanHouse.jpg"),
+            desc: "Ramadan House belongs to the historic residences that give Rashid its distinctive character.",
+            arDesc: "ينتمي منزل رمضان إلى مجموعة المساكن التاريخية التي تمنح رشيد طابعها المميز."
         },
+
         {
             name: "Al-Qanadili House",
             category: "History & Heritage",
-            location: "Rashid",
-            description: "A historic residence with traditional architectural features."
+            location: "Rashid – historic quarter",
+            arLocation: "رشيد – الحي التاريخي",
+            image: image("AAA1685.jpg"),
+            desc: "Al-Qanadili House is part of Rashid's historic houses and traditional architecture.",
+            arDesc: "يأتي منزل القناديل ضمن منازل رشيد التاريخية التي تتميز بعمارتها التقليدية."
         },
+
         {
             name: "Al-Mizouni House",
             category: "History & Heritage",
-            location: "Rashid",
-            description: "A historic house reflecting the traditional character of Rashid."
+            location: "Rashid – historic quarter",
+            arLocation: "رشيد – الحي التاريخي",
+            image: image("بيت الميزوني بمدينة رشيد محافظة البحيرة مصر.jpg"),
+            desc: "Al-Mizouni House is part of Rashid's valuable collection of historic Ottoman-period homes.",
+            arDesc: "يعد منزل الميزوني جزءا من مجموعة المنازل التاريخية في رشيد."
         },
-        {
-            name: "Alwan House",
-            category: "History & Heritage",
-            location: "Rashid",
-            description: "One of the historic houses associated with Rashid's heritage."
-        },
-        {
-            name: "Rashid Lighthouse",
-            category: "History & Heritage",
-            location: "Rashid",
-            description: "A historic lighthouse connected to the city's maritime heritage."
-        },
+
         {
             name: "Hamam Azzouz",
             category: "History & Heritage",
-            location: "Rashid",
-            description: "A traditional historic bathhouse in the city of Rashid."
+            location: "Rashid – historic town centre",
+            arLocation: "رشيد – وسط المدينة التاريخي",
+            image: image("RashidHammamInside.jpg"),
+            desc: "Hamam Azzouz is a traditional public bathhouse associated with Rashid's historic urban life.",
+            arDesc: "حمام عزوز حمام عام تقليدي يرتبط بالحياة الحضرية التاريخية في رشيد."
         },
+
         {
             name: "Abu Shahin Mill",
             category: "History & Heritage",
-            location: "Rashid",
-            description: "A historic mill representing traditional engineering and craftsmanship."
+            location: "Rashid – historic town centre",
+            arLocation: "رشيد – وسط المدينة التاريخي",
+            image: image("RashidAbuShahinMill.jpg"),
+            desc: "Abu Shahin Mill illustrates traditional engineering and craft knowledge.",
+            arDesc: "توضح طاحونة أبو شاهين المعرفة الهندسية والحرفية التي استخدمت قديما."
         },
-        {
-            name: "King Farouk Palace",
-            category: "History & Heritage",
-            location: "Edfina",
-            description: "A historic royal palace known for its architectural character."
-        },
+
         {
             name: "Edfina Barrage",
             category: "History & Heritage",
-            location: "Edfina",
-            description: "A water structure on the Rosetta branch of the Nile."
+            location: "Edfina – Rosetta branch of the Nile",
+            arLocation: "إدفينا – فرع رشيد",
+            image: aiImages["Edfina Barrage"],
+            desc: "Edfina Barrage is an important water-control structure on the Rosetta branch of the Nile.",
+            arDesc: "قناطر إدفينا منشأة مهمة للتحكم في المياه على فرع رشيد."
         },
 
         {
             name: "Abu Mandour Mosque",
             category: "Religion & Spirituality",
-            location: "Rashid",
-            description: "A historic mosque overlooking the Nile."
+            location: "Rashid – Abu Mandour area",
+            arLocation: "رشيد – منطقة أبو مندور",
+            image: image("Abomandour mosque facade and foundation plate.jpg"),
+            desc: "Abu Mandour Mosque stands near the Nile in Rashid.",
+            arDesc: "يقع مسجد أبو مندور بالقرب من نهر النيل بمدينة رشيد."
         },
+
         {
             name: "Al-Tawba Mosque",
             category: "Religion & Spirituality",
-            location: "Damanhur",
-            description: "A historic mosque in the city of Damanhur."
+            location: "Damanhur – central urban area",
+            arLocation: "دمنهور – المنطقة المركزية",
+            image: image("DamanhurTubaMosque.jpg"),
+            desc: "Al-Tawba Mosque is one of Damanhur's historic religious landmarks.",
+            arDesc: "يعد مسجد التوبة من المعالم الدينية التاريخية في دمنهور."
         },
+
         {
             name: "Al-Habashi Mosque",
             category: "Religion & Spirituality",
-            location: "Damanhur",
-            description: "A mosque known for its historic and architectural character."
+            location: "Damanhur – historic central district",
+            arLocation: "دمنهور – المنطقة المركزية التاريخية",
+            image: image("مسجد الحبشي - دمنهور.jpg"),
+            desc: "Al-Habashi Mosque is one of Damanhur's notable historic mosques.",
+            arDesc: "يعد مسجد الحبشي من المساجد التاريخية المعروفة في دمنهور."
         },
+
         {
             name: "Monastery of Saint Macarius",
             category: "Religion & Spirituality",
             location: "Wadi El Natrun",
-            description: "A historic Coptic Orthodox monastery."
+            arLocation: "وادي النطرون",
+            image: image("Monastery of Saint Macarius the Great, Egypt-15.JPG"),
+            desc: "The Monastery of Saint Macarius is one of the historic Coptic Orthodox monasteries of Wadi El Natrun.",
+            arDesc: "دير الأنبا مقار أحد الأديرة القبطية الأرثوذكسية التاريخية في وادي النطرون."
         },
+
         {
             name: "Monastery of Saint Bishoy",
             category: "Religion & Spirituality",
             location: "Wadi El Natrun",
-            description: "An important monastery in Egypt's Christian heritage."
+            arLocation: "وادي النطرون",
+            image: image("StBishoyMonestary 01.JPG"),
+            desc: "The Monastery of Saint Bishoy is among the best-known monasteries in Wadi El Natrun.",
+            arDesc: "يعد دير الأنبا بيشوي من أشهر أديرة وادي النطرون."
         },
+
         {
             name: "Syrian Monastery",
             category: "Religion & Spirituality",
             location: "Wadi El Natrun",
-            description: "A historic monastery known for its religious heritage."
+            arLocation: "وادي النطرون",
+            image: image("Deir as Suriani.jpg"),
+            desc: "The Syrian Monastery is a historic Coptic Orthodox monastery known for its artistic and manuscript heritage.",
+            arDesc: "دير السريان دير قبطي أرثوذكسي تاريخي يشتهر بتراثه الفني والمخطوطات."
         },
+
         {
             name: "Baramus Monastery",
             category: "Religion & Spirituality",
             location: "Wadi El Natrun",
-            description: "One of the ancient monasteries of Wadi El Natrun."
+            arLocation: "وادي النطرون",
+            image: image("Paromeos Monastery.jpg"),
+            desc: "Baramus Monastery is one of the ancient monasteries of Wadi El Natrun.",
+            arDesc: "دير البراموس أحد الأديرة القديمة في وادي النطرون."
         },
 
-        {
-            name: "Edku Lake",
-            category: "Nature & Wildlife",
-            location: "Edku",
-            description: "A natural lake known for its birdlife and aquatic environment."
-        },
         {
             name: "Wadi El Natrun Lakes",
             category: "Nature & Wildlife",
             location: "Wadi El Natrun",
-            description: "Natural salt lakes that give the region its distinctive landscape."
+            arLocation: "وادي النطرون",
+            image: aiImages["Wadi El Natrun Lakes"],
+            desc: "The Wadi El Natrun basin is known for saline lakes and mineral-rich landscapes.",
+            arDesc: "يشتهر حوض وادي النطرون بالبحيرات الملحية والمناظر الغنية بالمعادن."
         },
+
         {
             name: "Edku Salt Pans",
             category: "Nature & Wildlife",
-            location: "Edku",
-            description: "Salt-producing areas connected to the local environment."
+            location: "Edku – around the lake",
+            arLocation: "إدكو – حول البحيرة",
+            image: aiImages["Edku Salt Pans"],
+            desc: "Salt production is part of the economic landscape around Edku.",
+            arDesc: "يمثل إنتاج الملح جزءا من النشاط الاقتصادي حول إدكو."
         },
+
         {
             name: "Nile and Mediterranean Meeting Point",
             category: "Nature & Wildlife",
-            location: "Rashid",
-            description: "A remarkable natural landscape where the Nile meets the Mediterranean Sea."
+            location: "Rashid – Mediterranean coast",
+            arLocation: "رشيد – ساحل البحر المتوسط",
+            image: image("ROSETTA SUNRISE.jpg"),
+            desc: "Near Rashid, the western branch of the Nile reaches the Mediterranean Sea.",
+            arDesc: "بالقرب من رشيد يصل فرع النيل الغربي إلى البحر المتوسط."
         },
 
         {
             name: "Damanhur Opera House",
             category: "Culture & Architecture",
-            location: "Damanhur",
-            description: "A historic cultural building dating back to 1930."
+            location: "Damanhur – central city",
+            arLocation: "دمنهور – وسط المدينة",
+            image: image("Damnhur Opera House.jpg"),
+            desc: "Damanhur Opera House is a historic cultural building dating to 1930.",
+            arDesc: "دار أوبرا دمنهور مبنى ثقافي تاريخي يرجع إلى عام 1930."
         },
+
         {
             name: "Rashid Historic Houses",
             category: "Culture & Architecture",
-            location: "Rashid",
-            description: "Traditional houses reflecting the city's distinctive architecture."
+            location: "Rashid – old town",
+            arLocation: "رشيد – المدينة القديمة",
+            image: image("Amasyali House, Rosetta, Egypt 22.jpg"),
+            desc: "Rashid preserves a remarkable group of historic houses associated with the Ottoman period.",
+            arDesc: "تحتفظ رشيد بمجموعة مميزة من المنازل التاريخية المرتبطة بالعصر العثماني."
         }
 
     ];
 
+    /* =========================
+       6. CATEGORY TRANSLATIONS
+    ========================= */
 
-    // ARABIC TRANSLATIONS
-
-    const arabicNames = {
+    const categoryNames = {
         "History & Heritage": "التاريخ والتراث",
         "Religion & Spirituality": "الدين والروحانية",
         "Nature & Wildlife": "الطبيعة والحياة البرية",
-        "Culture & Architecture": "الثقافة والعمارة",
-
-        "Rashid": "رشيد",
-        "Damanhur": "دمنهور",
-        "Wadi El Natrun": "وادي النطرون",
-        "Edku": "إدكو",
-        "Edfina": "إدفينا"
+        "Culture & Architecture": "الثقافة والعمارة"
     };
 
-    const arabicDescriptions = {
-        "Qaitbay Citadel": "قلعة تاريخية تطل على ساحل البحر المتوسط.",
-        "Rashid National Museum": "متحف يحافظ على تاريخ وتراث مدينة رشيد.",
-        "Al-Amasyali House": "نموذج مميز للعمارة العثمانية التقليدية.",
-        "Ramadan House": "منزل تاريخي يعكس الطابع المعماري لمدينة رشيد.",
-        "Al-Qanadili House": "منزل تاريخي يتميز بعناصره المعمارية التقليدية.",
-        "Al-Mizouni House": "منزل تاريخي يعكس الطابع التقليدي لمدينة رشيد.",
-        "Alwan House": "أحد المنازل التاريخية المرتبطة بتراث مدينة رشيد.",
-        "Rashid Lighthouse": "منارة تاريخية مرتبطة بالتراث البحري للمدينة.",
-        "Hamam Azzouz": "حمام تقليدي تاريخي في مدينة رشيد.",
-        "Abu Shahin Mill": "طاحونة تاريخية تمثل الهندسة والحرف التقليدية.",
-        "King Farouk Palace": "قصر تاريخي ملكي يتميز بطابعه المعماري.",
-        "Edfina Barrage": "منشأة مائية على فرع رشيد من نهر النيل.",
-        "Abu Mandour Mosque": "مسجد تاريخي يطل على نهر النيل.",
-        "Al-Tawba Mosque": "مسجد تاريخي في مدينة دمنهور.",
-        "Al-Habashi Mosque": "مسجد يتميز بطابعه التاريخي والمعماري.",
-        "Monastery of Saint Macarius": "دير قبطي أرثوذكسي تاريخي.",
-        "Monastery of Saint Bishoy": "دير مهم في التراث المسيحي المصري.",
-        "Syrian Monastery": "دير تاريخي معروف بتراثه الديني.",
-        "Baramus Monastery": "أحد الأديرة القديمة في وادي النطرون.",
-        "Edku Lake": "بحيرة طبيعية تشتهر بالطيور والبيئة المائية.",
-        "Wadi El Natrun Lakes": "بحيرات ملحية طبيعية تميز طبيعة المنطقة.",
-        "Edku Salt Pans": "مناطق لإنتاج الملح مرتبطة بالبيئة المحلية.",
-        "Nile and Mediterranean Meeting Point": "منطقة طبيعية مميزة يلتقي فيها النيل بالبحر المتوسط.",
-        "Damanhur Opera House": "مبنى ثقافي تاريخي يرجع إلى عام 1930.",
-        "Rashid Historic Houses": "منازل تقليدية تعكس العمارة المميزة لمدينة رشيد."
-    };
+    /* =========================
+       7. LANGUAGE HELPERS
+    ========================= */
 
+    function titleFor(item) {
+        return `${item.name} | ${arabicNames[item.name] || ""}`;
+    }
 
-    // RENDER ATTRACTIONS
+    function locationFor(item) {
+        return currentLanguage === "ar"
+            ? item.arLocation
+            : item.location;
+    }
+
+    function descriptionFor(item) {
+        return currentLanguage === "ar"
+            ? item.arDesc
+            : item.desc;
+    }
+
+    /* =========================
+       8. IMAGE FALLBACK
+    ========================= */
+
+    function makeImage(url, alt, className = "attraction-image") {
+
+        const img = document.createElement("img");
+
+        img.src = url;
+        img.alt = alt;
+        img.className = className;
+        img.loading = "lazy";
+
+        img.onerror = async () => {
+
+            try {
+
+                const query = encodeURIComponent(alt + " Beheira Egypt");
+
+                const api =
+                    "https://commons.wikimedia.org/w/api.php" +
+                    "?action=query&generator=search" +
+                    "&gsrsearch=" + query +
+                    "&gsrnamespace=6&gsrlimit=8" +
+                    "&prop=imageinfo&iiprop=url" +
+                    "&iiurlwidth=1200&format=json&origin=*";
+
+                const response = await fetch(api);
+
+                if (!response.ok) throw new Error("Image request failed");
+
+                const data = await response.json();
+
+                const pages = Object.values(data.query?.pages || {});
+
+                const match = pages.find(
+                    page => page.imageinfo?.[0]?.thumburl
+                );
+
+                if (match) {
+
+                    img.src = match.imageinfo[0].thumburl;
+
+                } else {
+
+                    showImagePlaceholder(img);
+
+                }
+
+            } catch (error) {
+
+                showImagePlaceholder(img);
+
+            }
+
+        };
+
+        return img;
+
+    }
+
+    function showImagePlaceholder(img) {
+
+        const placeholder = document.createElement("div");
+
+        placeholder.className = "image-unavailable";
+
+        placeholder.textContent =
+            currentLanguage === "ar"
+                ? "الصورة غير متاحة حاليا"
+                : "Image currently unavailable";
+
+        img.replaceWith(placeholder);
+
+    }
+
+    /* =========================
+       9. RENDER ATTRACTIONS
+    ========================= */
 
     function renderAttractions() {
 
         const container = document.getElementById("attractions-container");
 
-        const categories = [
-            "History & Heritage",
-            "Religion & Spirituality",
-            "Nature & Wildlife",
-            "Culture & Architecture"
-        ];
+        if (!container) return;
 
         container.innerHTML = "";
 
+        const categories = [...new Set(
+            attractions.map(item => item.category)
+        )];
+
         categories.forEach(category => {
 
-            const categorySection = document.createElement("section");
+            const section = document.createElement("section");
+            section.className = "category-section";
 
-            categorySection.className = "category-section";
+            const heading = document.createElement("div");
+            heading.className = "category-heading";
 
-            const categoryHeading = document.createElement("div");
+            const h = document.createElement("h3");
 
-            categoryHeading.className = "category-heading";
+            h.textContent =
+                currentLanguage === "ar"
+                    ? categoryNames[category]
+                    : category;
 
-            const heading = document.createElement("h3");
-
-            heading.textContent = currentLanguage === "ar"
-                ? arabicNames[category]
-                : category;
-
-            categoryHeading.appendChild(heading);
+            heading.appendChild(h);
 
             const grid = document.createElement("div");
-
             grid.className = "attractions-grid";
 
             attractions
@@ -261,49 +430,159 @@ document.addEventListener("DOMContentLoaded", function () {
                     const card = document.createElement("article");
 
                     card.className = "attraction-card";
+                    card.tabIndex = 0;
+                    card.setAttribute("role", "button");
+
+                    card.appendChild(
+                        makeImage(item.image, titleFor(item))
+                    );
 
                     const content = document.createElement("div");
-
                     content.className = "attraction-content";
 
                     const title = document.createElement("h4");
+                    title.textContent = titleFor(item);
 
-                    title.textContent = item.name;
+                    const loc = document.createElement("p");
+                    loc.className = "attraction-location";
+                    loc.textContent = locationFor(item);
 
-                    const location = document.createElement("p");
+                    const desc = document.createElement("p");
+                    desc.className = "attraction-description";
 
-                    location.className = "attraction-location";
+                    const short = descriptionFor(item);
 
-                    location.textContent = currentLanguage === "ar"
-                        ? arabicNames[item.location]
-                        : item.location;
+                    desc.textContent =
+                        short.length > 145
+                            ? short.slice(0, 142).trim() + "..."
+                            : short;
 
-                    const description = document.createElement("p");
+                    const hint = document.createElement("span");
 
-                    description.className = "attraction-description";
+                    hint.className = "card-open-hint";
 
-                    description.textContent = currentLanguage === "ar"
-                        ? arabicDescriptions[item.name]
-                        : item.description;
+                    hint.textContent =
+                        currentLanguage === "ar"
+                            ? "اضغط لعرض التفاصيل ←"
+                            : "View full details →";
 
-                    content.append(title, location, description);
+                    content.append(title, loc, desc, hint);
 
                     card.appendChild(content);
+
+                    card.addEventListener("click", () => {
+                        showAttraction(item);
+                    });
+
+                    card.addEventListener("keydown", event => {
+
+                        if (event.key === "Enter" || event.key === " ") {
+                            event.preventDefault();
+                            showAttraction(item);
+                        }
+
+                    });
 
                     grid.appendChild(card);
 
                 });
 
-            categorySection.append(categoryHeading, grid);
-
-            container.appendChild(categorySection);
+            section.append(heading, grid);
+            container.appendChild(section);
 
         });
 
     }
 
+    /* =========================
+       10. ATTRACTION DETAILS
+    ========================= */
 
-    // LANGUAGE SETTINGS
+    function showAttraction(item) {
+
+        currentAttraction = item;
+
+        mainContent.classList.add("hidden");
+        footer.classList.add("hidden");
+        detailPage.classList.remove("hidden");
+
+        detailContent.innerHTML = "";
+
+        const wrap = document.createElement("div");
+        wrap.className = "detail-wrap";
+
+        const back = document.createElement("button");
+        back.className = "back-button";
+
+        back.textContent =
+            currentLanguage === "ar"
+                ? "→ العودة إلى المعالم"
+                : "← Back to Discover";
+
+        back.addEventListener("click", backToDiscover);
+
+        const title = document.createElement("h1");
+        title.className = "detail-title";
+        title.textContent = titleFor(item);
+
+        const loc = document.createElement("p");
+        loc.className = "detail-location";
+        loc.textContent = locationFor(item);
+
+        const img = makeImage(
+            item.image,
+            titleFor(item),
+            "detail-image"
+        );
+
+        const text = document.createElement("div");
+        text.className = "detail-text";
+
+        const p = document.createElement("p");
+        p.textContent = descriptionFor(item);
+
+        text.appendChild(p);
+
+        const facts = document.createElement("div");
+        facts.className = "detail-facts";
+
+        facts.textContent =
+            currentLanguage === "ar"
+                ? "ملاحظة للزائر: قد تختلف مواعيد الدخول وإمكانية الزيارة. تحقق من الترتيبات المحلية قبل التحرك."
+                : "Visitor note: Opening times and access arrangements may change. Confirm local visitor information before travelling.";
+
+        wrap.append(back, title, loc, img, text, facts);
+
+        detailContent.appendChild(wrap);
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+    }
+
+    /* =========================
+       11. BACK TO DISCOVER
+    ========================= */
+
+    function backToDiscover() {
+
+        detailPage.classList.add("hidden");
+        mainContent.classList.remove("hidden");
+        footer.classList.remove("hidden");
+
+        currentAttraction = null;
+
+        document.getElementById("discover").scrollIntoView({
+            behavior: "smooth"
+        });
+
+    }
+
+    /* =========================
+       12. LANGUAGE SYSTEM
+    ========================= */
 
     function setLanguage(language) {
 
@@ -311,112 +590,303 @@ document.addEventListener("DOMContentLoaded", function () {
 
         document.documentElement.lang = language;
 
-        document.body.classList.toggle("rtl", language === "ar");
+        document.body.classList.toggle(
+            "rtl",
+            language === "ar"
+        );
 
-        document.querySelectorAll("[data-en][data-ar]").forEach(element => {
+        document.querySelectorAll("[data-en][data-ar]")
+            .forEach(element => {
 
-            element.textContent = language === "ar"
-                ? element.dataset.ar
-                : element.dataset.en;
+                element.textContent =
+                    language === "ar"
+                        ? element.dataset.ar
+                        : element.dataset.en;
 
-        });
+            });
 
-        languageSwitch.textContent = language === "ar"
-            ? "English"
-            : "العربية";
+        languageSwitch.textContent =
+            language === "ar"
+                ? "English"
+                : "العربية";
+
+        const prompt = document.getElementById("visitor-prompt");
+
+        if (prompt) {
+
+            prompt.textContent =
+                language === "ar"
+                    ? "اختر لغتك"
+                    : "Choose Your Language";
+
+        }
 
         renderAttractions();
 
-        localStorage.setItem("beheiraLanguage", language);
+        if (currentAttraction) {
+            showAttraction(currentAttraction);
+        }
+
+        try {
+            localStorage.setItem("beheiraLanguage", language);
+        } catch (error) {
+            console.warn("Could not save language preference.");
+        }
 
     }
 
-
-    // ENTER WEBSITE
+    /* =========================
+       13. ENTER WEBSITE
+    ========================= */
 
     function enterWebsite(language) {
 
         welcomeScreen.classList.add("hidden");
-
         mainWebsite.classList.remove("hidden");
 
         setLanguage(language);
 
         window.scrollTo(0, 0);
 
-        initializeMap();
+    }
+
+    /* =========================
+       14. LANGUAGE BUTTONS
+    ========================= */
+
+    document.getElementById("egyptian-btn")
+        .addEventListener("click", () => {
+            enterWebsite("ar");
+        });
+
+    document.getElementById("foreign-btn")
+        .addEventListener("click", () => {
+            enterWebsite("en");
+        });
+
+    languageSwitch.addEventListener("click", () => {
+
+        setLanguage(
+            currentLanguage === "en" ? "ar" : "en"
+        );
+
+    });
+
+    /* =========================
+       15. NAVIGATION MENU
+    ========================= */
+
+    function closeMenu() {
+
+        navLinks.classList.remove("active");
+
+        menuToggle.setAttribute("aria-expanded", "false");
+
+        menuToggle.setAttribute("aria-label", "Open navigation");
 
     }
 
+    menuToggle.addEventListener("click", event => {
 
-    egyptianBtn.addEventListener("click", function () {
-        enterWebsite("ar");
-    });
+        event.stopPropagation();
 
-    foreignBtn.addEventListener("click", function () {
-        enterWebsite("en");
-    });
+        const active = navLinks.classList.toggle("active");
 
+        menuToggle.setAttribute(
+            "aria-expanded",
+            String(active)
+        );
 
-    // SWITCH LANGUAGE
-
-    languageSwitch.addEventListener("click", function () {
-
-        const newLanguage = currentLanguage === "en"
-            ? "ar"
-            : "en";
-
-        setLanguage(newLanguage);
+        menuToggle.setAttribute(
+            "aria-label",
+            active ? "Close navigation" : "Open navigation"
+        );
 
     });
 
+    /* =========================
+       16. NAVIGATION LINKS
+    ========================= */
 
-    // MOBILE MENU
+    document.querySelectorAll(".nav-links a, .footer-links a")
+        .forEach(link => {
 
-    const menuToggle = document.getElementById("menu-toggle");
+            link.addEventListener("click", event => {
 
-    menuToggle.addEventListener("click", function () {
+                closeMenu();
 
-        document.querySelector(".nav-links").classList.toggle("active");
+                if (currentAttraction) {
 
-    });
+                    detailPage.classList.add("hidden");
+                    mainContent.classList.remove("hidden");
+                    footer.classList.remove("hidden");
 
-    document.querySelectorAll(".nav-links a").forEach(link => {
+                    currentAttraction = null;
 
-        link.addEventListener("click", function () {
+                }
 
-            document.querySelector(".nav-links").classList.remove("active");
+                const target = document.querySelector(
+                    link.getAttribute("href")
+                );
+
+                if (target) {
+
+                    event.preventDefault();
+
+                    target.scrollIntoView({
+                        behavior: "smooth"
+                    });
+
+                }
+
+            });
 
         });
 
-    });
+    /* =========================
+       17. BRAND BUTTON
+    ========================= */
 
+    const brand = document.querySelector(".nav-brand");
 
-    // MAP
+    if (brand) {
 
-    function initializeMap() {
+        brand.addEventListener("click", event => {
 
-        const mapElement = document.getElementById("beheira-map");
+            event.preventDefault();
 
-        if (!mapElement || typeof L === "undefined" || map) {
-            return;
-        }
+            closeMenu();
 
-        map = L.map("beheira-map").setView([30.75, 30.55], 8);
+            if (currentAttraction) {
+                detailPage.classList.add("hidden");
+                currentAttraction = null;
+            }
 
-        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-            attribution: '&copy; OpenStreetMap contributors'
-        }).addTo(map);
+            mainContent.classList.remove("hidden");
+            footer.classList.remove("hidden");
 
-        setTimeout(() => {
-            map.invalidateSize();
-        }, 300);
+            document.getElementById("home").scrollIntoView({
+                behavior: "smooth"
+            });
+
+        });
 
     }
 
+    /* =========================
+       18. CLOSE MENU OUTSIDE CLICK
+    ========================= */
 
-    // FUTURE BACKEND CONNECTION
-    // Later, attraction data can be loaded from an API instead
-    // of being stored in this JavaScript file.
+    document.addEventListener("click", event => {
+
+        if (
+            !navLinks.contains(event.target) &&
+            !menuToggle.contains(event.target)
+        ) {
+            closeMenu();
+        }
+
+    });
+
+    /* =========================
+       19. ESCAPE KEY
+    ========================= */
+
+    document.addEventListener("keydown", event => {
+
+        if (event.key === "Escape") {
+            closeMenu();
+        }
+
+    });
+
+    /* =========================
+       20. YOUTUBE PLAYER
+    ========================= */
+
+    function initializeYouTubePlayer() {
+
+        const frame = document.getElementById("beheira-video");
+
+        if (
+            !frame ||
+            !window.YT ||
+            !window.YT.Player ||
+            videoPlayer
+        ) {
+            return;
+        }
+
+        videoPlayer = new YT.Player("beheira-video", {
+
+            events: {
+
+                onReady: event => {
+                    event.target.mute();
+                }
+
+            }
+
+        });
+
+    }
+
+    window.onYouTubeIframeAPIReady = initializeYouTubePlayer;
+
+    if (window.YT && window.YT.Player) {
+        initializeYouTubePlayer();
+    }
+
+    /* =========================
+       21. VIDEO BACKWARD
+    ========================= */
+
+    const seekBack = document.querySelector(".seek-back");
+
+    if (seekBack) {
+
+        seekBack.addEventListener("click", () => {
+
+            if (videoPlayer && videoPlayer.getCurrentTime) {
+
+                videoPlayer.seekTo(
+                    Math.max(0, videoPlayer.getCurrentTime() - 10),
+                    true
+                );
+
+            }
+
+        });
+
+    }
+
+    /* =========================
+       22. VIDEO FORWARD
+    ========================= */
+
+    const seekForward = document.querySelector(".seek-forward");
+
+    if (seekForward) {
+
+        seekForward.addEventListener("click", () => {
+
+            if (videoPlayer && videoPlayer.getCurrentTime) {
+
+                videoPlayer.seekTo(
+                    videoPlayer.getCurrentTime() + 10,
+                    true
+                );
+
+            }
+
+        });
+
+    }
+
+    /* =========================
+       23. INITIALIZATION
+    ========================= */
+
+    renderAttractions();
 
 });
