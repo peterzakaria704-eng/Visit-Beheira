@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>VISIT BEHEIRA | Beheira Awaits</title>
+
+    <meta name="description"
+        content="Discover Beheira, its history, heritage, nature and culture.">
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+</head>
+
+<body>
+
+    <!-- WELCOME SCREEN -->
+
+    <section id="welcome-screen">
+
+        <div class="welcome-content">
+
+            <h1>VISIT BEHEIRA</h1>
+
+            <p class="welcome-tagline">
+                Beheira Awaits
+                <br>
+                Discover More Than You Imagine.
+            </p>
+
+            <h2>Choose Your Visitor Type</h2>
+
+            <div class="language-options">
+
+                <button class="language-option" id="egyptian-btn">
+
+                    <img
+                        src="https://flagcdn.com/w160/eg.png"
+                        alt="Egyptian Flag">
+
+                    <span>Egyptian</span>
+
+                </button>
+
+                <button class="language-option" id="foreign-btn">
+
+                    <span class="globe-icon">🌍</span>
+
+                    <span>Foreign Visitor</span>
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- MAIN WEBSITE -->
+
+    <div id="main-website" class="hidden">
+
+        <!-- HEADER -->
+
+        <header id="site-header">
+
+            <nav class="main-navigation">
+
+                <a href="#home" class="nav-brand">
+                    VISIT BEHEIRA
+                </a>
+
+                <button id="menu-toggle" aria-label="Open navigation">
+                    ☰
+                </button>
+
+                <ul class="nav-links">
+
+                    <li><a href="#discover" data-en="Discover" data-ar="اكتشف">Discover</a></li>
+
+                    <li><a href="#explore" data-en="Explore" data-ar="استكشف">Explore</a></li>
+
+                    <li><a href="#visit" data-en="Visit" data-ar="زر البحيرة">Visit</a></li>
+
+                </ul>
+
+            </nav>
+
+        </header>
+
+
+        <main>
+
+            <!-- HOME -->
+
+            <section id="home" class="hero-section">
+
+                <div class="hero-content">
+
+                    <p class="hero-overline">
+                        WELCOME TO BEHEIRA
+                    </p>
+
+                    <h1>VISIT BEHEIRA</h1>
+
+                    <div class="hero-tagline">
+                        <h2>Beheira Awaits</h2>
+                        <h2>Discover More Than You Imagine.</h2>
+                    </div>
+
+                    <a href="#discover" class="hero-button">
+                        Discover Beheira
+                    </a>
+
+                </div>
+
+            </section>
+
+
+            <!-- DISCOVER -->
+
+            <section id="discover" class="discover-section">
+
+                <div class="section-heading">
+
+                    <span class="section-label">DISCOVER</span>
+
+                    <h2 data-en="Discover Beheira" data-ar="اكتشف البحيرة">
+                        Discover Beheira
+                    </h2>
+
+                    <p data-en="Explore the history, heritage, nature and culture of Beheira."
+                       data-ar="اكتشف تاريخ البحيرة وتراثها وطبيعتها وثقافتها.">
+                        Explore the history, heritage, nature and culture of Beheira.
+                    </p>
+
+                </div>
+
+
+                <div id="attractions-container"></div>
+
+            </section>
+
+
+            <!-- EXPLORE -->
+
+            <section id="explore" class="explore-section">
+
+                <div class="section-heading">
+
+                    <span class="section-label">EXPLORE</span>
+
+                    <h2 data-en="Explore Beheira" data-ar="استكشف البحيرة">
+                        Explore Beheira
+                    </h2>
+
+                    <p data-en="Explore Beheira and discover its remarkable locations."
+                       data-ar="استكشف البحيرة واكتشف أماكنها المميزة.">
+                        Explore Beheira and discover its remarkable locations.
+                    </p>
+
+                </div>
+
+                <div class="map-container">
+
+                    <div class="map-heading">
+
+                        <h3 data-en="Explore the Map" data-ar="استكشف الخريطة">
+                            Explore the Map
+                        </h3>
+
+                        <p data-en="Discover Beheira's different areas."
+                           data-ar="اكتشف مناطق البحيرة المختلفة.">
+                            Discover Beheira's different areas.
+                        </p>
+
+                    </div>
+
+                    <div id="beheira-map"></div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ABOUT BEHEIRA -->
+
+            <section id="about-beheira" class="about-section">
+
+                <div class="section-heading">
+
+                    <span class="section-label">ABOUT</span>
+
+                    <h2 data-en="About Beheira" data-ar="عن البحيرة">
+                        About Beheira
+                    </h2>
+
+                </div>
+
+                <div class="about-content">
+
+                    <div class="about-text">
+
+                        <h3 data-en="A Governorate Full of Stories"
+                            data-ar="محافظة مليئة بالحكايات">
+
+                            A Governorate Full of Stories
+
+                        </h3>
+
+                        <p data-en="Beheira is located in the western Nile Delta of Egypt. It combines natural landscapes with a rich historical and cultural heritage."
+                           data-ar="تقع محافظة البحيرة في غرب دلتا النيل بمصر، وتجمع بين الطبيعة المميزة والتراث التاريخي والثقافي الغني.">
+
+                            Beheira is located in the western Nile Delta of Egypt. It combines natural landscapes with a rich historical and cultural heritage.
+
+                        </p>
+
+                        <p data-en="From the historic city of Rashid to the monasteries of Wadi El Natrun, Beheira tells many stories from Egypt's history."
+                           data-ar="من مدينة رشيد التاريخية إلى أديرة وادي النطرون، تحمل البحيرة الكثير من حكايات تاريخ مصر.">
+
+                            From the historic city of Rashid to the monasteries of Wadi El Natrun, Beheira tells many stories from Egypt's history.
+
+                        </p>
+
+                    </div>
+
+                    <div class="about-video">
+
+                        <div class="video-placeholder">
+
+                            <h3>Discover Beheira</h3>
+
+                            <p>Video coming soon</p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- HIDDEN GEMS -->
+
+            <section id="hidden-gems" class="hidden-gems-section">
+
+                <div class="section-heading">
+
+                    <span class="section-label">HIDDEN GEMS</span>
+
+                    <h2 data-en="Hidden Gems of Beheira"
+                        data-ar="كنوز البحيرة المخفية">
+
+                        Hidden Gems of Beheira
+
+                    </h2>
+
+                    <p data-en="Discover places beyond the well-known landmarks."
+                       data-ar="اكتشف أماكن مميزة بعيدًا عن المعالم المعروفة.">
+
+                        Discover places beyond the well-known landmarks.
+
+                    </p>
+
+                </div>
+
+                <div id="hidden-gems-grid"></div>
+
+            </section>
+
+
+            <!-- VISIT -->
+
+            <section id="visit" class="visit-section">
+
+                <div class="section-heading">
+
+                    <span class="section-label">VISIT</span>
+
+                    <h2 data-en="Plan Your Visit"
+                        data-ar="خطط لزيارتك">
+
+                        Plan Your Visit
+
+                    </h2>
+
+                </div>
+
+                <div class="visit-content">
+
+                    <h3>Beheira Awaits</h3>
+
+                    <p data-en="Every place has a story. Discover Beheira and experience more than you imagine."
+                       data-ar="كل مكان له حكاية. اكتشف البحيرة وعش تجربة تتجاوز توقعاتك.">
+
+                        Every place has a story. Discover Beheira and experience more than you imagine.
+
+                    </p>
+
+                    <p data-en="Check the latest opening hours and ticket prices before visiting museums and archaeological sites."
+                       data-ar="تأكد من مواعيد الزيارة وأسعار التذاكر قبل زيارة المتاحف والمواقع الأثرية.">
+
+                        Check the latest opening hours and ticket prices before visiting museums and archaeological sites.
+
+                    </p>
+
+                    <a href="#"
+                       class="visit-button"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        Official Booking Website
+
+                    </a>
+
+                </div>
+
+            </section>
+
+        </main>
+
+
+        <!-- FOOTER -->
+
+        <footer class="site-footer">
+
+            <div class="footer-brand">
+
+                <h3>VISIT BEHEIRA</h3>
+
+                <p>Beheira Awaits</p>
+
+                <p>Discover More Than You Imagine.</p>
+
+            </div>
+
+            <div class="footer-links">
+
+                <a href="#home">Home</a>
+                <a href="#discover">Discover</a>
+                <a href="#explore">Explore</a>
+                <a href="#visit">Visit</a>
+
+            </div>
+
+            <button id="language-switch">
+                العربية
+            </button>
+
+            <p class="copyright">
+                © 2026 VISIT BEHEIRA. All Rights Reserved.
+            </p>
+
+        </footer>
+
+    </div>
+
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
