@@ -8,22 +8,23 @@
     <title>VISIT BEHEIRA | Beheira Awaits</title>
 
     <meta name="description"
-        content="Discover Beheira, its history, heritage, nature and culture.">
+        content="Discover Beheira, Egypt: its history, heritage, nature, attractions and culture.">
 
     <link rel="stylesheet" href="style.css">
-
-    <link rel="stylesheet"
-        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-
 </head>
 
 <body>
 
-    <!-- WELCOME SCREEN -->
+    <!-- 1. WELCOME SCREEN -->
 
     <section id="welcome-screen">
 
         <div class="welcome-content">
+
+            <img
+                class="ministry-logo"
+                src="https://commons.wikimedia.org/wiki/Special:FilePath/Ministry%20of%20Tourism%20and%20Antiquities%20logo.png"
+                alt="Ministry of Tourism and Antiquities">
 
             <h1>VISIT BEHEIRA</h1>
 
@@ -33,7 +34,9 @@
                 Discover More Than You Imagine.
             </p>
 
-            <h2>Choose Your Visitor Type</h2>
+            <h2 id="visitor-prompt">
+                Choose Your Language / اختر لغتك
+            </h2>
 
             <div class="language-options">
 
@@ -41,9 +44,9 @@
 
                     <img
                         src="https://flagcdn.com/w160/eg.png"
-                        alt="Egyptian Flag">
+                        alt="Egyptian flag">
 
-                    <span>Egyptian</span>
+                    <span>العربية</span>
 
                 </button>
 
@@ -51,7 +54,7 @@
 
                     <span class="globe-icon">🌍</span>
 
-                    <span>Foreign Visitor</span>
+                    <span>English</span>
 
                 </button>
 
@@ -62,31 +65,58 @@
     </section>
 
 
-    <!-- MAIN WEBSITE -->
+    <!-- 2. MAIN WEBSITE -->
 
     <div id="main-website" class="hidden">
 
-        <!-- HEADER -->
+
+        <!-- 3. HEADER & NAVIGATION -->
 
         <header id="site-header">
 
             <nav class="main-navigation">
 
+                <button
+                    id="menu-toggle"
+                    aria-label="Open navigation"
+                    aria-expanded="false">
+
+                    ☰
+
+                </button>
+
                 <a href="#home" class="nav-brand">
                     VISIT BEHEIRA
                 </a>
 
-                <button id="menu-toggle" aria-label="Open navigation">
-                    ☰
-                </button>
-
                 <ul class="nav-links">
 
-                    <li><a href="#discover" data-en="Discover" data-ar="اكتشف">Discover</a></li>
+                    <li>
+                        <a
+                            href="#discover"
+                            data-en="DISCOVER"
+                            data-ar="اكتشف">
+                            DISCOVER
+                        </a>
+                    </li>
 
-                    <li><a href="#explore" data-en="Explore" data-ar="استكشف">Explore</a></li>
+                    <li>
+                        <a
+                            href="#visit"
+                            data-en="VISIT"
+                            data-ar="زر البحيرة">
+                            VISIT
+                        </a>
+                    </li>
 
-                    <li><a href="#visit" data-en="Visit" data-ar="زر البحيرة">Visit</a></li>
+                    <li>
+                        <a
+                            href="#about-beheira"
+                            data-en="ABOUT BEHEIRA"
+                            data-ar="عن البحيرة">
+                            ABOUT BEHEIRA
+                        </a>
+                    </li>
 
                 </ul>
 
@@ -95,196 +125,307 @@
         </header>
 
 
-        <main>
+        <!-- 4. MAIN CONTENT -->
 
-            <!-- HOME -->
+        <main id="main-content">
+
+
+            <!-- 5. HOME / HERO SECTION -->
 
             <section id="home" class="hero-section">
 
                 <div class="hero-content">
 
-                    <p class="hero-overline">
+                    <p
+                        class="hero-overline"
+                        data-en="WELCOME TO BEHEIRA"
+                        data-ar="أهلا بك في البحيرة">
+
                         WELCOME TO BEHEIRA
+
                     </p>
 
                     <h1>VISIT BEHEIRA</h1>
 
                     <div class="hero-tagline">
-                        <h2>Beheira Awaits</h2>
-                        <h2>Discover More Than You Imagine.</h2>
-                    </div>
 
-                    <a href="#discover" class="hero-button">
-                        Discover Beheira
-                    </a>
+                        <h2
+                            data-en="Beheira Awaits"
+                            data-ar="البحيرة في انتظارك">
+
+                            Beheira Awaits
+
+                        </h2>
+
+                        <h2
+                            data-en="Discover More Than You Imagine."
+                            data-ar="اكتشف أكثر مما تتخيل.">
+
+                            Discover More Than You Imagine.
+
+                        </h2>
+
+                    </div>
 
                 </div>
 
             </section>
 
 
-            <!-- DISCOVER -->
+            <!-- 6. DISCOVER SECTION -->
 
             <section id="discover" class="discover-section">
 
                 <div class="section-heading">
 
-                    <span class="section-label">DISCOVER</span>
+                    <span class="section-label">
+                        DISCOVER
+                    </span>
 
-                    <h2 data-en="Discover Beheira" data-ar="اكتشف البحيرة">
+                    <h2
+                        data-en="Discover Beheira"
+                        data-ar="اكتشف البحيرة">
+
                         Discover Beheira
+
                     </h2>
 
-                    <p data-en="Explore the history, heritage, nature and culture of Beheira."
-                       data-ar="اكتشف تاريخ البحيرة وتراثها وطبيعتها وثقافتها.">
+                    <p
+                        data-en="Explore the history, heritage, nature and culture of Beheira."
+                        data-ar="اكتشف تاريخ البحيرة وتراثها وطبيعتها وثقافتها.">
+
                         Explore the history, heritage, nature and culture of Beheira.
+
                     </p>
 
                 </div>
-
 
                 <div id="attractions-container"></div>
 
             </section>
 
 
-            <!-- EXPLORE -->
-
-            <section id="explore" class="explore-section">
-
-                <div class="section-heading">
-
-                    <span class="section-label">EXPLORE</span>
-
-                    <h2 data-en="Explore Beheira" data-ar="استكشف البحيرة">
-                        Explore Beheira
-                    </h2>
-
-                    <p data-en="Explore Beheira and discover its remarkable locations."
-                       data-ar="استكشف البحيرة واكتشف أماكنها المميزة.">
-                        Explore Beheira and discover its remarkable locations.
-                    </p>
-
-                </div>
-
-                <div class="map-container">
-
-                    <div class="map-heading">
-
-                        <h3 data-en="Explore the Map" data-ar="استكشف الخريطة">
-                            Explore the Map
-                        </h3>
-
-                        <p data-en="Discover Beheira's different areas."
-                           data-ar="اكتشف مناطق البحيرة المختلفة.">
-                            Discover Beheira's different areas.
-                        </p>
-
-                    </div>
-
-                    <div id="beheira-map"></div>
-
-                </div>
-
-            </section>
-
-
-            <!-- ABOUT BEHEIRA -->
+            <!-- 7. ABOUT BEHEIRA SECTION -->
 
             <section id="about-beheira" class="about-section">
 
                 <div class="section-heading">
 
-                    <span class="section-label">ABOUT</span>
+                    <span class="section-label">
+                        ABOUT
+                    </span>
 
-                    <h2 data-en="About Beheira" data-ar="عن البحيرة">
+                    <h2
+                        data-en="About Beheira"
+                        data-ar="عن البحيرة">
+
                         About Beheira
-                    </h2>
-
-                </div>
-
-                <div class="about-content">
-
-                    <div class="about-text">
-
-                        <h3 data-en="A Governorate Full of Stories"
-                            data-ar="محافظة مليئة بالحكايات">
-
-                            A Governorate Full of Stories
-
-                        </h3>
-
-                        <p data-en="Beheira is located in the western Nile Delta of Egypt. It combines natural landscapes with a rich historical and cultural heritage."
-                           data-ar="تقع محافظة البحيرة في غرب دلتا النيل بمصر، وتجمع بين الطبيعة المميزة والتراث التاريخي والثقافي الغني.">
-
-                            Beheira is located in the western Nile Delta of Egypt. It combines natural landscapes with a rich historical and cultural heritage.
-
-                        </p>
-
-                        <p data-en="From the historic city of Rashid to the monasteries of Wadi El Natrun, Beheira tells many stories from Egypt's history."
-                           data-ar="من مدينة رشيد التاريخية إلى أديرة وادي النطرون، تحمل البحيرة الكثير من حكايات تاريخ مصر.">
-
-                            From the historic city of Rashid to the monasteries of Wadi El Natrun, Beheira tells many stories from Egypt's history.
-
-                        </p>
-
-                    </div>
-
-                    <div class="about-video">
-
-                        <div class="video-placeholder">
-
-                            <h3>Discover Beheira</h3>
-
-                            <p>Video coming soon</p>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </section>
-
-
-            <!-- HIDDEN GEMS -->
-
-            <section id="hidden-gems" class="hidden-gems-section">
-
-                <div class="section-heading">
-
-                    <span class="section-label">HIDDEN GEMS</span>
-
-                    <h2 data-en="Hidden Gems of Beheira"
-                        data-ar="كنوز البحيرة المخفية">
-
-                        Hidden Gems of Beheira
 
                     </h2>
 
-                    <p data-en="Discover places beyond the well-known landmarks."
-                       data-ar="اكتشف أماكن مميزة بعيدًا عن المعالم المعروفة.">
+                    <p
+                        data-en="A closer look at the governorate, its people, places and stories."
+                        data-ar="تعرف عن قرب على المحافظة وأهلها وأماكنها وحكاياتها.">
 
-                        Discover places beyond the well-known landmarks.
+                        A closer look at the governorate, its people, places and stories.
 
                     </p>
 
                 </div>
 
-                <div id="hidden-gems-grid"></div>
+
+                <div class="about-content">
+
+
+                    <!-- ABOUT TEXT -->
+
+                    <div class="about-text">
+
+
+                        <!-- Governorate -->
+
+                        <article>
+
+                            <h3
+                                data-en="A Governorate Full of Stories"
+                                data-ar="محافظة مليئة بالحكايات">
+
+                                A Governorate Full of Stories
+
+                            </h3>
+
+                            <p
+                                data-en="Beheira lies in the western part of Egypt's Nile Delta. Its landscape brings together fertile agricultural land, waterways, lakes and a Mediterranean coastline. Damanhur is the governorate's capital and an important centre for administration, education, trade and culture."
+
+                                data-ar="تقع محافظة البحيرة في الجزء الغربي من دلتا النيل في مصر. وتجمع طبيعتها بين الأراضي الزراعية الخصبة والمجاري المائية والبحيرات والساحل المطل على البحر المتوسط. وتعد دمنهور عاصمة المحافظة ومركزا مهما للإدارة والتعليم والتجارة والثقافة.">
+
+                                Beheira lies in the western part of Egypt's Nile Delta. Its landscape brings together fertile agricultural land, waterways, lakes and a Mediterranean coastline. Damanhur is the governorate's capital and an important centre for administration, education, trade and culture.
+
+                            </p>
+
+                        </article>
+
+
+                        <!-- Rashid -->
+
+                        <article>
+
+                            <h3
+                                data-en="Rashid: A City of History"
+                                data-ar="رشيد: مدينة التاريخ">
+
+                                Rashid: A City of History
+
+                            </h3>
+
+                            <p
+                                data-en="Rashid, also known internationally as Rosetta, is one of Beheira's best-known historic cities. It developed as an important port and trading town near the western branch of the Nile. Its streets preserve distinctive Ottoman-era houses, mosques, a traditional bathhouse and an old mill. The city is also internationally associated with the Rosetta Stone, discovered nearby in 1799. The stone carries inscriptions in hieroglyphic, Demotic and Ancient Greek, which helped scholars make major progress in understanding ancient Egyptian writing."
+
+                                data-ar="تعد رشيد واحدة من أشهر المدن التاريخية في البحيرة، وتعرف عالميا باسم روزيتا. ازدهرت باعتبارها ميناء ومدينة تجارية بالقرب من فرع النيل الغربي. وما زالت شوارعها تحتفظ بمنازل مميزة من العصر العثماني ومساجد وحمام تقليدي وطاحونة قديمة. وترتبط المدينة عالميا بحجر رشيد الذي عثر عليه بالقرب منها عام 1799. ويحمل الحجر نقوشا بالهيروغليفية والديموطيقية واليونانية القديمة، وكان له دور كبير في مساعدة العلماء على فهم الكتابة المصرية القديمة.">
+
+                                Rashid, also known internationally as Rosetta, is one of Beheira's best-known historic cities. It developed as an important port and trading town near the western branch of the Nile. Its streets preserve distinctive Ottoman-era houses, mosques, a traditional bathhouse and an old mill. The city is also internationally associated with the Rosetta Stone, discovered nearby in 1799. The stone carries inscriptions in hieroglyphic, Demotic and Ancient Greek, which helped scholars make major progress in understanding ancient Egyptian writing.
+
+                            </p>
+
+                        </article>
+
+
+                        <!-- Wadi El Natrun -->
+
+                        <article>
+
+                            <h3
+                                data-en="Wadi El Natrun and Its Monasteries"
+                                data-ar="وادي النطرون وأديرته">
+
+                                Wadi El Natrun and Its Monasteries
+
+                            </h3>
+
+                            <p
+                                data-en="Wadi El Natrun is a remarkable desert valley with a long spiritual history. From the fourth century onward, it became one of the most important centres of Christian monastic life. Its historic monasteries preserve churches, manuscripts, icons, defensive architecture and traditions that remain part of Egypt's living heritage."
+
+                                data-ar="وادي النطرون واد صحراوي مميز له تاريخ روحي طويل. ومنذ القرن الرابع الميلادي أصبح من أهم مراكز الحياة الرهبانية المسيحية. وتحافظ أديرته التاريخية على كنائس ومخطوطات وأيقونات وعمارة دفاعية وتقاليد ما زالت جزءا من التراث المصري الحي.">
+
+                                Wadi El Natrun is a remarkable desert valley with a long spiritual history. From the fourth century onward, it became one of the most important centres of Christian monastic life. Its historic monasteries preserve churches, manuscripts, icons, defensive architecture and traditions that remain part of Egypt's living heritage.
+
+                            </p>
+
+                        </article>
+
+
+                        <!-- Nature -->
+
+                        <article>
+
+                            <h3
+                                data-en="Lakes, Agriculture and Nature"
+                                data-ar="البحيرات والزراعة والطبيعة">
+
+                                Lakes, Agriculture and Nature
+
+                            </h3>
+
+                            <p
+                                data-en="Beheira is also known for its productive countryside and varied natural environments. Its wetlands support fishing, local livelihoods and bird habitats. Across the governorate, farms and orchards contribute to Egypt's agricultural production, while the coastal and river landscapes offer a different view of the Nile Delta."
+
+                                data-ar="تشتهر البحيرة أيضا بريفها المنتج وبيئاتها الطبيعية المتنوعة. وتدعم الأراضي الرطبة أنشطة الصيد ومصادر رزق السكان وموائل الطيور. وتسهم المزارع والبساتين في إنتاج مصر الزراعي، بينما تقدم المناظر الساحلية والنهرية صورة مختلفة عن دلتا النيل.">
+
+                                Beheira is also known for its productive countryside and varied natural environments. Its wetlands support fishing, local livelihoods and bird habitats. Across the governorate, farms and orchards contribute to Egypt's agricultural production, while the coastal and river landscapes offer a different view of the Nile Delta.
+
+                            </p>
+
+                        </article>
+
+
+                        <!-- Culture -->
+
+                        <article>
+
+                            <h3
+                                data-en="Culture and Everyday Life"
+                                data-ar="الثقافة والحياة اليومية">
+
+                                Culture and Everyday Life
+
+                            </h3>
+
+                            <p
+                                data-en="Damanhur and the towns of Beheira have lively markets, local crafts, traditional food and cultural venues. Damanhur Opera House, a historic cultural building dating to 1930, reflects the governorate's connection with music and the arts. Together, these places show that Beheira is not only a destination for historic monuments, but also a living region shaped by its communities."
+
+                                data-ar="تضم دمنهور ومدن البحيرة أسواقا نشطة وحرفا محلية وأطعمة تقليدية ومراكز ثقافية. وتعكس دار أوبرا دمنهور، وهي مبنى ثقافي تاريخي يرجع إلى عام 1930، ارتباط المحافظة بالموسيقى والفنون. وتوضح هذه الأماكن أن البحيرة ليست مجرد وجهة للآثار، بل منطقة حية تشكلها مجتمعاتها وأهلها.">
+
+                                Damanhur and the towns of Beheira have lively markets, local crafts, traditional food and cultural venues. Damanhur Opera House, a historic cultural building dating to 1930, reflects the governorate's connection with music and the arts. Together, these places show that Beheira is not only a destination for historic monuments, but also a living region shaped by its communities.
+
+                            </p>
+
+                        </article>
+
+                    </div>
+
+
+                    <!-- ABOUT VIDEO -->
+
+                    <div class="about-video">
+
+                        <h3
+                            data-en="Get to Know Beheira Governorate"
+                            data-ar="تعرف على محافظة البحيرة">
+
+                            Get to Know Beheira Governorate
+
+                        </h3>
+
+                        <div class="video-frame">
+
+                            <iframe
+                                id="beheira-video"
+                                src="https://www.youtube.com/embed/u4USXnBfwxY?enablejsapi=1&controls=1&rel=0&playsinline=1"
+                                title="Get to Know Beheira Governorate"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                allowfullscreen>
+                            </iframe>
+
+                            <button
+                                class="seek-zone seek-back"
+                                aria-label="Back 10 seconds">
+                            </button>
+
+                            <button
+                                class="seek-zone seek-forward"
+                                aria-label="Forward 10 seconds">
+                            </button>
+
+                        </div>
+
+                        <p
+                            class="video-note"
+                            data-en="Official video about Beheira Governorate. The video does not autoplay."
+                            data-ar="فيديو تعريفي رسمي عن محافظة البحيرة. لا يبدأ الفيديو تلقائيا.">
+
+                            Official video about Beheira Governorate. The video does not autoplay.
+
+                        </p>
+
+                    </div>
+
+                </div>
 
             </section>
 
 
-            <!-- VISIT -->
+            <!-- 8. VISIT SECTION -->
 
             <section id="visit" class="visit-section">
 
                 <div class="section-heading">
 
-                    <span class="section-label">VISIT</span>
+                    <span class="section-label">
+                        VISIT
+                    </span>
 
-                    <h2 data-en="Plan Your Visit"
+                    <h2
+                        data-en="Plan Your Visit"
                         data-ar="خطط لزيارتك">
 
                         Plan Your Visit
@@ -293,30 +434,42 @@
 
                 </div>
 
+
                 <div class="visit-content">
 
-                    <h3>Beheira Awaits</h3>
+                    <h3
+                        data-en="Beheira Awaits"
+                        data-ar="البحيرة في انتظارك">
 
-                    <p data-en="Every place has a story. Discover Beheira and experience more than you imagine."
-                       data-ar="كل مكان له حكاية. اكتشف البحيرة وعش تجربة تتجاوز توقعاتك.">
+                        Beheira Awaits
+
+                    </h3>
+
+                    <p
+                        data-en="Every place has a story. Discover Beheira and experience more than you imagine."
+                        data-ar="كل مكان له حكاية. اكتشف البحيرة وعش تجربة تتجاوز توقعاتك.">
 
                         Every place has a story. Discover Beheira and experience more than you imagine.
 
                     </p>
 
-                    <p data-en="Check the latest opening hours and ticket prices before visiting museums and archaeological sites."
-                       data-ar="تأكد من مواعيد الزيارة وأسعار التذاكر قبل زيارة المتاحف والمواقع الأثرية.">
+                    <p
+                        data-en="Before travelling, check the latest opening hours, visitor arrangements and ticket information with the relevant museum, monastery or site."
+                        data-ar="قبل السفر، تأكد من مواعيد الزيارة وآخر تعليمات الدخول وأسعار التذاكر من المتحف أو الدير أو الموقع الذي تنوي زيارته.">
 
-                        Check the latest opening hours and ticket prices before visiting museums and archaeological sites.
+                        Before travelling, check the latest opening hours, visitor arrangements and ticket information with the relevant museum, monastery or site.
 
                     </p>
 
-                    <a href="#"
-                       class="visit-button"
-                       target="_blank"
-                       rel="noopener noreferrer">
+                    <a
+                        class="visit-button"
+                        href="https://egymonuments.com/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-en="Book Now"
+                        data-ar="احجز الآن">
 
-                        Official Booking Website
+                        Book Now
 
                     </a>
 
@@ -327,7 +480,19 @@
         </main>
 
 
-        <!-- FOOTER -->
+        <!-- 9. ATTRACTION DETAILS PAGE -->
+
+        <section
+            id="attraction-page"
+            class="attraction-page hidden"
+            aria-live="polite">
+
+            <div id="attraction-detail-content"></div>
+
+        </section>
+
+
+        <!-- 10. FOOTER -->
 
         <footer class="site-footer">
 
@@ -341,18 +506,40 @@
 
             </div>
 
+
             <div class="footer-links">
 
-                <a href="#home">Home</a>
-                <a href="#discover">Discover</a>
-                <a href="#explore">Explore</a>
-                <a href="#visit">Visit</a>
+                <a href="#home"
+                    data-en="Home"
+                    data-ar="الرئيسية">
+                    Home
+                </a>
+
+                <a href="#discover"
+                    data-en="Discover"
+                    data-ar="اكتشف">
+                    Discover
+                </a>
+
+                <a href="#about-beheira"
+                    data-en="About Beheira"
+                    data-ar="عن البحيرة">
+                    About Beheira
+                </a>
+
+                <a href="#visit"
+                    data-en="Visit"
+                    data-ar="خطط لزيارتك">
+                    Visit
+                </a>
 
             </div>
+
 
             <button id="language-switch">
                 العربية
             </button>
+
 
             <p class="copyright">
                 © 2026 VISIT BEHEIRA. All Rights Reserved.
@@ -363,7 +550,9 @@
     </div>
 
 
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <!-- 11. SCRIPTS -->
+
+    <script src="https://www.youtube.com/iframe_api"></script>
 
     <script src="script.js"></script>
 
