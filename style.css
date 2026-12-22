@@ -1371,3 +1371,18 @@ body,
     }
 
 }
+/* =========================
+   NAVIGATION LINKS ORDER
+========================= */
+
+/* English: Left to Right */
+body:not(.rtl) #site-header .nav-links {
+    direction: ltr !important;
+    flex-direction: row !important;
+}
+
+/* Arabic: Right to Left */
+body.rtl #site-header .nav-links {
+    direction: rtl !important;
+    flex-direction: row !important;
+}
