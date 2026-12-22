@@ -1386,3 +1386,15 @@ body.rtl #site-header .nav-links {
     direction: rtl !important;
     flex-direction: row !important;
 }
+/* =========================
+   DARK MODE HEADER TEXT
+========================= */
+
+body.dark-mode #site-header,
+body.dark-mode #site-header a,
+body.dark-mode #site-header button,
+body.dark-mode #site-header .nav-brand,
+body.dark-mode #site-header .nav-links a,
+body.dark-mode #site-header #main-menu-button {
+    color: #fff !important;
+}
