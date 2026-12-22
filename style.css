@@ -128,17 +128,17 @@ button {
     line-height: 1;
 }
 
+
 /* =========================
-   3. HEADER & NAVIGATION
+   HEADER & NAVIGATION
 ========================= */
 
 #site-header {
     width: 100%;
     background: var(--primary);
-    color: #fff;
-    position: sticky;
-    top: 0;
-    z-index: 10000;
+    color: var(--white);
+    position: relative;
+    z-index: 1000;
 }
 
 .main-navigation {
@@ -158,7 +158,7 @@ button {
     padding: 0 35px;
 }
 
-/* HEADER SIDE CONTAINERS */
+/* MAIN MENU BUTTON */
 
 .nav-top-left,
 .nav-top-right {
@@ -177,19 +177,19 @@ button {
     justify-content: flex-end;
 }
 
-/* WEBSITE NAME */
+/* CENTER BRAND */
 
 .nav-brand {
     position: absolute;
     left: 50%;
     top: 50%;
     transform: translate(-50%, -50%);
-    color: #fff;
+    color: var(--white);
     text-decoration: none;
     font-size: 24px;
     font-weight: bold;
     white-space: nowrap;
-    z-index: 3;
+    z-index: 1;
 }
 
 /* MAIN MENU */
@@ -197,18 +197,192 @@ button {
 #main-menu-button {
     background: transparent;
     border: none;
-    color: #fff;
+    color: var(--white);
     font-size: 16px;
     cursor: pointer;
 }
 
-/* MENU TOGGLE */
+/* THEME TOGGLE */
+
+#theme-toggle {
+    position: relative;
+    width: 65px;
+    height: 32px;
+    border: none;
+    border-radius: 30px;
+    background: #e5e5e5;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 7px;
+}
+
+.theme-sun,
+.theme-moon {
+    font-size: 16px;
+    z-index: 1;
+}
+
+.theme-knob {
+    position: absolute;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: white;
+    top: 3px;
+    left: 3px;
+    transition: 0.3s;
+}
+
+/* BOTTOM BAR */
+
+.nav-bottom-bar {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px 20px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 45px;
+    list-style: none;
+    direction: ltr;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links a {
+    color: var(--white);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--secondary);
+}
+
+/* HIDE MENU TOGGLE ON DESKTOP */
 
 #menu-toggle {
     display: none;
 }
 
-/* THEME SWITCH */
+/* =========================
+   ARABIC HEADER
+========================= */
+
+body.rtl .nav-top-bar {
+    direction: ltr;
+}
+
+/* Main Menu on the RIGHT */
+
+body.rtl .nav-top-left {
+    position: absolute;
+    right: 35px;
+    left: auto;
+    justify-content: flex-start;
+}
+
+/* Theme button on the LEFT */
+
+body.rtl .nav-top-right {
+    position: absolute;
+    left: 35px;
+    right: auto;
+    justify-content: flex-end;
+}
+
+/* Brand stays exactly centered */
+
+body.rtl .nav-brand {
+    left: 50%;
+    right: auto;
+    transform: translate(-50%, -50%);
+}
+
+/* Arabic links: DISCOVER - ABOUT - VISIT
+   From RIGHT to LEFT */
+
+body.rtl .nav-bottom-bar,
+body.rtl .nav-links {
+    direction: ltr;
+}
+
+body.rtl .nav-links li:nth-child(1) {
+    order: 3;
+}
+
+body.rtl .nav-links li:nth-child(2) {
+    order: 2;
+}
+
+body.rtl .nav-links li:nth-child(3) {
+    order: 1;
+}
+
+/* =========================
+   MOBILE NAVIGATION
+========================= */
+
+@media (max-width: 800px) {
+
+    .nav-top-bar {
+        min-height: 65px;
+        padding: 0 15px;
+    }
+
+    .nav-brand {
+        font-size: 18px;
+    }
+
+    #menu-toggle {
+        display: block;
+        position: relative;
+        z-index: 5;
+        background: transparent;
+        border: none;
+        color: var(--white);
+        font-size: 25px;
+        cursor: pointer;
+    }
+
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        gap: 20px;
+        width: 100%;
+        padding: 20px;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-bottom-bar {
+        padding: 0;
+    }
+
+    body.rtl .nav-links {
+        direction: rtl;
+        align-items: center;
+    }
+
+    body.rtl .nav-links li {
+        order: initial;
+    }
+}
+
+/* =========================
+   4. DARK / LIGHT MODE SWITCH
+========================= */
 
 #theme-toggle {
     position: relative;
@@ -217,9 +391,11 @@ button {
     border: 0;
     border-radius: 30px;
     background: #d8cba9;
+
     display: flex;
     align-items: center;
     justify-content: space-between;
+
     padding: 0 8px;
     overflow: hidden;
     transition: background .3s;
@@ -246,15 +422,25 @@ button {
     box-shadow: 0 2px 5px #0003;
 }
 
-/* BOTTOM NAVIGATION */
+body.dark-mode #theme-toggle {
+    background: #29483d;
+}
+
+body.dark-mode .theme-knob {
+    transform: translateX(34px);
+}
+
+/* =========================
+   5. BOTTOM NAVIGATION BAR
+========================= */
 
 .nav-bottom-bar {
-    width: 100%;
     min-height: 52px;
+
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 10px 20px;
+
     border-top: 1px solid #ffffff20;
 }
 
@@ -262,15 +448,21 @@ button {
     display: flex;
     position: static;
     width: auto;
+
     flex-direction: row;
     align-items: center;
     justify-content: center;
+
     gap: 45px;
     padding: 0;
     margin: 0;
+
     background: transparent;
     border: 0;
+    border-radius: 0;
     box-shadow: none;
+
+    z-index: 1001;
     list-style: none;
     direction: ltr;
 }
@@ -282,8 +474,6 @@ button {
 
 .nav-links a {
     display: block;
-    color: #fff;
-    text-decoration: none;
     padding: 8px 5px;
     white-space: nowrap;
     font-size: .95rem;
@@ -295,73 +485,13 @@ button {
     color: var(--secondary);
 }
 
+.nav-links.active {
+    display: flex;
+}
+
 .nav-action-item {
     display: flex;
     align-items: center;
-}
-
-/* =========================
-   4. ARABIC HEADER
-========================= */
-
-body.rtl {
-    direction: rtl;
-    text-align: right;
-}
-
-body.rtl .main-navigation,
-body.rtl .nav-top-bar {
-    direction: ltr;
-}
-
-/* Arabic: Main Menu on RIGHT */
-
-body.rtl .nav-top-left {
-    position: absolute;
-    right: 35px;
-    left: auto;
-    justify-content: flex-start;
-}
-
-/* Arabic: Theme on LEFT */
-
-body.rtl .nav-top-right {
-    position: absolute;
-    left: 35px;
-    right: auto;
-    justify-content: flex-end;
-}
-
-/* Brand remains centered */
-
-body.rtl .nav-brand {
-    left: 50%;
-    right: auto;
-    transform: translate(-50%, -50%);
-}
-
-/* Arabic links */
-
-body.rtl .nav-links {
-    direction: rtl;
-    flex-direction: row;
-}
-
-body.rtl .nav-links a:hover {
-    padding-left: 5px;
-    padding-right: 5px;
-}
-
-/* =========================
-   5. DARK / LIGHT MODE
-========================= */
-
-body.dark-mode #theme-toggle {
-    background: #29483d;
-}
-
-body.dark-mode .theme-knob {
-    transform: translateX(34px);
 }
 
 /* =========================
@@ -370,13 +500,16 @@ body.dark-mode .theme-knob {
 
 .hero-section {
     min-height: 85vh;
+
     background:
         linear-gradient(#102b26a8, #102b26a8),
         url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1800&q=85")
         center/cover;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
     text-align: center;
     color: #fff;
     padding: 50px 20px;
@@ -544,6 +677,7 @@ section:not(#welcome-screen) {
 .about-content {
     max-width: 1350px;
     margin: auto;
+
     display: grid;
     grid-template-columns: 1.05fr .95fr;
     gap: 48px;
@@ -774,8 +908,13 @@ section:not(#welcome-screen) {
 }
 
 /* =========================
-   13. RTL / ARABIC CONTENT
+   13. RTL / ARABIC
 ========================= */
+
+body.rtl {
+    direction: rtl;
+    text-align: right;
+}
 
 body.rtl .section-heading,
 body.rtl .visit-content,
@@ -783,7 +922,28 @@ body.rtl .site-footer {
     text-align: center;
 }
 
-body.rtl .category-heading,
+body.rtl .category-heading {
+    text-align: right;
+}
+
+/* Keep top bar layout stable */
+
+body.rtl .main-navigation,
+body.rtl .nav-top-bar {
+    direction: ltr;
+}
+
+/* Reverse the three section links in Arabic */
+
+body.rtl .nav-bottom-bar {
+    direction: rtl;
+}
+
+body.rtl .nav-links {
+    direction: rtl;
+    flex-direction: row;
+}
+
 body.rtl .about-text {
     text-align: right;
 }
@@ -793,95 +953,13 @@ body.rtl .detail-facts {
     border-right: 4px solid var(--secondary);
 }
 
-/* =========================
-   14. DARK MODE
-========================= */
-
-body.dark-mode {
-    --background: #121a17;
-    --text: #e4e9e5;
-    --white: #1d2924;
-}
-
-body.dark-mode .discover-section,
-body.dark-mode .visit-section,
-body.dark-mode .attraction-page {
-    background: var(--background);
-}
-
-body.dark-mode .about-section {
-    background: #1d2924;
-}
-
-body.dark-mode .attraction-card,
-body.dark-mode .about-video {
-    background: #202e28;
-    color: #e4e9e5;
-}
-
-body.dark-mode .section-heading h2,
-body.dark-mode .category-heading h3,
-body.dark-mode .attraction-content h4,
-body.dark-mode .about-text h3,
-body.dark-mode .about-video h3,
-body.dark-mode .visit-content h3,
-body.dark-mode .detail-title {
-    color: #e5e9df;
-}
-
-body.dark-mode .section-heading p,
-body.dark-mode .attraction-description,
-body.dark-mode .about-text p,
-body.dark-mode .video-note,
-body.dark-mode .visit-content p,
-body.dark-mode .detail-text {
-    color: #c0cbc4;
-}
-
-body.dark-mode .category-heading {
-    border-color: #405149;
-}
-
-body.dark-mode .image-unavailable {
-    background: #293a32;
-    color: #d5e0d8;
-}
-
-body.dark-mode .detail-facts {
-    background: #1d2924;
-    color: #d5e0d8;
-}
-
-body.dark-mode .attraction-location,
-body.dark-mode .detail-location {
-    color: #d9b77d;
-}
-
-body.dark-mode .card-open-hint {
-    color: #d9b77d;
-}
-
-body.dark-mode .back-button {
-    background: #29483d;
-}
-
-body.dark-mode .visit-button:hover {
-    background: #e4e9e5;
-}
-
-body,
-.attraction-card,
-.about-section,
-.about-video,
-.detail-facts {
-    transition:
-        background-color .3s ease,
-        color .3s ease,
-        border-color .3s ease;
+body.rtl .nav-links a:hover {
+    padding-left: 5px;
+    padding-right: 5px;
 }
 
 /* =========================
-   15. RESPONSIVE DESIGN
+   14. RESPONSIVE DESIGN
 ========================= */
 
 @media (max-width: 1100px) {
@@ -905,21 +983,24 @@ body,
     .about-video {
         position: static;
     }
+
 }
 
-/* =========================
-   16. TABLETS
-========================= */
+/* TABLETS AND MOBILE */
 
-@media (min-width: 551px) and (max-width: 800px) {
+@media (max-width: 800px) {
+
+    .main-navigation {
+        padding: 0 4%;
+    }
 
     .nav-top-bar {
         min-height: 65px;
-        padding: 0 20px;
     }
 
     .nav-brand {
-        font-size: 18px;
+        font-size: 1.05rem;
+        letter-spacing: 1px;
     }
 
     .nav-top-left,
@@ -927,12 +1008,61 @@ body,
         min-width: 0;
     }
 
+    #menu-toggle {
+        display: none;
+    }
+
+    .nav-bottom-bar {
+        min-height: 45px;
+    }
+
     .nav-links {
-        gap: 20px;
+        display: none;
+
+        position: absolute;
+        top: 100%;
+        left: 4%;
+        right: auto;
+
+        width: min(280px, 92vw);
+
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
+
+        gap: 0;
+        padding: 10px 0;
+
+        background: var(--primary);
+        border-top: 3px solid var(--secondary);
+        border-radius: 0 0 10px 10px;
+        box-shadow: 0 8px 22px #0003;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-links li {
+        width: 100%;
+        border-top: 1px solid #ffffff20;
     }
 
     .nav-links a {
-        font-size: .8rem;
+        padding: 12px 18px;
+        font-size: .9rem;
+    }
+
+    body.rtl .nav-links {
+        left: auto;
+        right: 4%;
+        direction: rtl;
+        text-align: right;
+    }
+
+    body.rtl .nav-links a:hover {
+        padding-left: 18px;
+        padding-right: 28px;
     }
 
     .hero-section {
@@ -945,100 +1075,29 @@ body,
         padding: 70px 5%;
     }
 
-    body.rtl .nav-top-left {
-        right: 20px;
-    }
-
-    body.rtl .nav-top-right {
-        left: 20px;
-    }
 }
 
-/* =========================
-   17. MOBILE HEADER
-   EXACTLY THREE ROWS
-========================= */
+/* SMALL MOBILE */
 
 @media (max-width: 550px) {
 
-    /* HEADER */
-
-    #site-header {
-        position: sticky;
-        top: 0;
-        z-index: 10000;
+    .nav-brand {
+        font-size: .9rem;
+        letter-spacing: .5px;
     }
-
-    /* ROW 1 AND ROW 2 CONTAINER */
 
     .nav-top-bar {
-        display: grid !important;
-        grid-template-columns: 1fr 1fr !important;
-        grid-template-rows: 45px 45px !important;
-        min-height: 90px !important;
-        width: 100%;
-        padding: 5px 15px !important;
-        gap: 0 !important;
-        direction: ltr !important;
+        min-height: 60px;
     }
 
-    /* ROW 1: WEBSITE NAME */
-
-    .nav-brand {
-        position: static !important;
-        grid-column: 1 / 3 !important;
-        grid-row: 1 !important;
-        transform: none !important;
-        justify-self: center !important;
-        align-self: center !important;
-        font-size: 17px !important;
-        letter-spacing: 1px;
-        white-space: nowrap;
+    .nav-links {
+        width: min(250px, 92vw);
     }
-
-    /* REMOVE DESKTOP ARABIC POSITIONING */
-
-    body.rtl .nav-top-left,
-    body.rtl .nav-top-right {
-        position: static !important;
-        left: auto !important;
-        right: auto !important;
-    }
-
-    /* ROW 2: THEME ON LEFT */
-
-    .nav-top-right {
-        position: static !important;
-        grid-column: 1 !important;
-        grid-row: 2 !important;
-        justify-content: flex-start !important;
-        width: 100%;
-        min-width: 0 !important;
-        margin: 0 !important;
-    }
-
-    /* ROW 2: MAIN MENU ON RIGHT */
-
-    .nav-top-left {
-        position: static !important;
-        grid-column: 2 !important;
-        grid-row: 2 !important;
-        justify-content: flex-end !important;
-        width: 100%;
-        min-width: 0 !important;
-        margin: 0 !important;
-    }
-
-    /* MAIN MENU BUTTON */
 
     #main-menu-button {
-        display: block;
         padding: 6px 8px;
-        font-size: 13px;
-        white-space: nowrap;
+        font-size: .72rem;
     }
-
-    /* THEME SWITCH */
 
     #theme-toggle {
         width: 58px;
@@ -1048,8 +1107,6 @@ body,
     .theme-knob {
         width: 22px;
         height: 22px;
-        top: 4px;
-        left: 4px;
     }
 
     body.dark-mode .theme-knob {
@@ -1060,61 +1117,6 @@ body,
     .theme-moon {
         font-size: 14px;
     }
-
-    /* ROW 3: NAVIGATION SECTIONS */
-
-    .nav-bottom-bar {
-        display: flex !important;
-        width: 100%;
-        min-height: 45px !important;
-        padding: 0 5px !important;
-        justify-content: center;
-        align-items: center;
-    }
-
-    .nav-links {
-        display: flex !important;
-        position: static !important;
-        width: 100% !important;
-        flex-direction: row !important;
-        justify-content: space-evenly !important;
-        align-items: center !important;
-        gap: 5px !important;
-        padding: 0 !important;
-        margin: 0 !important;
-        background: transparent !important;
-        border: none !important;
-        border-radius: 0 !important;
-        box-shadow: none !important;
-        direction: ltr;
-    }
-
-    .nav-links li {
-        display: block;
-        width: auto !important;
-        border: none !important;
-    }
-
-    .nav-links a {
-        display: block;
-        padding: 8px 3px !important;
-        font-size: 11px !important;
-        white-space: nowrap;
-    }
-
-    /* ARABIC SECTION ORDER */
-
-    body.rtl .nav-links {
-        direction: rtl !important;
-        flex-direction: row !important;
-        align-items: center !important;
-    }
-
-    body.rtl .nav-links li {
-        order: initial !important;
-    }
-
-    /* OTHER MOBILE CONTENT */
 
     .attractions-grid {
         grid-template-columns: 1fr;
@@ -1142,24 +1144,230 @@ body,
         max-height: 300px;
     }
 
-    .hero-section {
-        min-height: 65vh;
-    }
-
-    .about-section,
-    .discover-section,
-    .visit-section {
-        padding: 55px 5%;
-    }
 }
 
 /* =========================
-   18. HEADER TEXT COLORS
+   15. DARK MODE
 ========================= */
 
-#site-header,
-#site-header .nav-brand,
-#site-header #main-menu-button,
-#site-header .nav-links a {
-    color: #fff !important;
+body.dark-mode {
+    --background: #121a17;
+    --text: #e4e9e5;
+    --white: #1d2924;
+}
+
+/* Main backgrounds */
+
+body.dark-mode .discover-section,
+body.dark-mode .visit-section,
+body.dark-mode .attraction-page {
+    background: var(--background);
+}
+
+body.dark-mode .about-section {
+    background: #1d2924;
+}
+
+/* Cards and content containers */
+
+body.dark-mode .attraction-card,
+body.dark-mode .about-video {
+    background: #202e28;
+    color: #e4e9e5;
+}
+
+/* Headings */
+
+body.dark-mode .section-heading h2,
+body.dark-mode .category-heading h3,
+body.dark-mode .attraction-content h4,
+body.dark-mode .about-text h3,
+body.dark-mode .about-video h3,
+body.dark-mode .visit-content h3,
+body.dark-mode .detail-title {
+    color: #e5e9df;
+}
+
+/* Paragraphs */
+
+body.dark-mode .section-heading p,
+body.dark-mode .attraction-description,
+body.dark-mode .about-text p,
+body.dark-mode .video-note,
+body.dark-mode .visit-content p,
+body.dark-mode .detail-text {
+    color: #c0cbc4;
+}
+
+/* Borders and image placeholders */
+
+body.dark-mode .category-heading {
+    border-color: #405149;
+}
+
+body.dark-mode .image-unavailable {
+    background: #293a32;
+    color: #d5e0d8;
+}
+
+body.dark-mode .detail-facts {
+    background: #1d2924;
+    color: #d5e0d8;
+}
+
+/* Attraction locations */
+
+body.dark-mode .attraction-location,
+body.dark-mode .detail-location {
+    color: #d9b77d;
+}
+
+/* Card hint */
+
+body.dark-mode .card-open-hint {
+    color: #d9b77d;
+}
+
+/* Back button */
+
+body.dark-mode .back-button {
+    background: #29483d;
+}
+
+/* Buttons */
+
+body.dark-mode .visit-button:hover {
+    background: #e4e9e5;
+}
+
+/* Smooth color transition */
+
+body,
+.attraction-card,
+.about-section,
+.about-video,
+.detail-facts {
+    transition:
+        background-color .3s ease,
+        color .3s ease,
+        border-color .3s ease;
+}
+
+
+/* =========================
+   FINAL MOBILE HEADER
+   THREE SEPARATE BARS
+========================= */
+
+@media (max-width: 550px) {
+
+    /* BAR 1: WEBSITE NAME */
+
+    #site-header .nav-top-bar {
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: center !important;
+        align-items: center !important;
+        padding: 0 !important;
+        min-height: 0 !important;
+        height: auto !important;
+        gap: 0 !important;
+    }
+
+    #site-header .nav-brand {
+        position: static !important;
+        transform: none !important;
+        order: 1 !important;
+        display: block;
+        text-align: center;
+        width: 100%;
+        height: 45px;
+        line-height: 45px;
+        font-size: 17px !important;
+    }
+
+    /* BAR 2: HOME RIGHT / THEME LEFT */
+
+    #site-header .nav-top-left {
+        position: absolute !important;
+        top: 45px !important;
+        right: 15px !important;
+        left: auto !important;
+        width: auto !important;
+        min-width: 0 !important;
+        height: 45px;
+        justify-content: flex-end !important;
+    }
+
+    #site-header .nav-top-right {
+        position: absolute !important;
+        top: 45px !important;
+        left: 15px !important;
+        right: auto !important;
+        width: auto !important;
+        min-width: 0 !important;
+        height: 45px;
+        justify-content: flex-start !important;
+    }
+
+    /* BAR 2 SPACE */
+
+    #site-header .nav-top-bar {
+        padding-bottom: 45px !important;
+    }
+
+    /* BAR 3: THREE SECTIONS */
+
+    #site-header .nav-bottom-bar {
+        display: flex !important;
+        width: 100%;
+        min-height: 45px !important;
+        padding: 0 5px !important;
+        justify-content: center !important;
+        align-items: center !important;
+    }
+
+    #site-header .nav-links {
+        display: flex !important;
+        position: static !important;
+        width: 100% !important;
+        flex-direction: row !important;
+        justify-content: space-evenly !important;
+        align-items: center !important;
+        gap: 5px !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+    }
+
+    #site-header .nav-links li {
+        width: auto !important;
+        border: none !important;
+    }
+
+    #site-header .nav-links a {
+        font-size: 11px !important;
+        padding: 8px 3px !important;
+        white-space: nowrap;
+    }
+
+    #site-header #main-menu-button {
+        font-size: 13px !important;
+        white-space: nowrap;
+    }
+
+    /* ARABIC AND ENGLISH KEEP SAME BAR POSITIONS */
+
+    body.rtl #site-header .nav-top-left {
+        right: 15px !important;
+        left: auto !important;
+    }
+
+    body.rtl #site-header .nav-top-right {
+        left: 15px !important;
+        right: auto !important;
+    }
+
 }
