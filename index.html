@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -72,57 +73,95 @@
 
         <!-- 3. HEADER & NAVIGATION -->
 
-        <header id="site-header">
 
-            <nav class="main-navigation">
+<header id="site-header">
+
+    <nav class="main-navigation">
+
+        <!-- TOP BAR -->
+        <div class="nav-top-bar">
+
+            <button
+                id="menu-toggle"
+                aria-label="Open navigation"
+                aria-expanded="false">
+                ☰
+            </button>
+
+            <div class="nav-top-left">
 
                 <button
-                    id="menu-toggle"
-                    aria-label="Open navigation"
-                    aria-expanded="false">
+                    id="main-menu-button"
+                    type="button"
+                    data-en="Main Menu"
+                    data-ar="الصفحة الرئيسية">
+                    Main Menu
+                </button>
 
-                    ☰
+            </div>
+
+            <a href="#home" class="nav-brand">
+                VISIT BEHEIRA
+            </a>
+
+            <div class="nav-top-right">
+
+                <button
+                    id="theme-toggle"
+                    aria-label="Switch to dark mode"
+                    type="button">
+
+                    <span class="theme-sun">☀️</span>
+                    <span class="theme-moon">🌙</span>
+                    <span class="theme-knob"></span>
 
                 </button>
 
-                <a href="#home" class="nav-brand">
-                    VISIT BEHEIRA
-                </a>
+            </div>
 
-                <ul class="nav-links">
+        </div>
 
-                    <li>
-                        <a
-                            href="#discover"
-                            data-en="DISCOVER"
-                            data-ar="اكتشف">
-                            DISCOVER
-                        </a>
-                    </li>
+        <!-- BOTTOM BAR -->
+        <div class="nav-bottom-bar">
 
-                    <li>
-                        <a
-                            href="#visit"
-                            data-en="VISIT"
-                            data-ar="زر البحيرة">
-                            VISIT
-                        </a>
-                    </li>
+            <ul class="nav-links">
 
-                    <li>
-                        <a
-                            href="#about-beheira"
-                            data-en="ABOUT BEHEIRA"
-                            data-ar="عن البحيرة">
-                            ABOUT BEHEIRA
-                        </a>
-                    </li>
+                <li>
+                    <a
+                        href="#visit"
+                        data-en="VISIT"
+                        data-ar="زُر">
+                        VISIT
+                    </a>
+                </li>
 
-                </ul>
+                <li>
+                    <a
+                        href="#about-beheira"
+                        data-en="ABOUT BEHEIRA"
+                        data-ar="عن البحيرة">
+                        ABOUT BEHEIRA
+                    </a>
+                </li>
 
-            </nav>
+                <li>
+                    <a
+                        href="#discover"
+                        data-en="DISCOVER"
+                        data-ar="اكتشف">
+                        DISCOVER
+                    </a>
+                </li>
 
-        </header>
+            </ul>
+
+        </div>
+
+    </nav>
+
+</header>
+
+
 
 
         <!-- 4. MAIN CONTENT -->
@@ -257,7 +296,7 @@
                             <p
                                 data-en="Beheira lies in the western part of Egypt's Nile Delta. Its landscape brings together fertile agricultural land, waterways, lakes and a Mediterranean coastline. Damanhur is the governorate's capital and an important centre for administration, education, trade and culture."
 
-                                data-ar="تقع محافظة البحيرة في الجزء الغربي من دلتا النيل في مصر. وتجمع طبيعتها بين الأراضي الزراعية الخصبة والمجاري المائية والبحيرات والساحل المطل على البحر المتوسط. وتعد دمنهور عاصمة المحافظة ومركزا مهما للإدارة والتعليم والتجارة والثقافة.">
+                                data-ar="تقع محافظة البحيرة في الجزء الغربي من دلتا النيل في مصر. وتجمع طبيعتها بين الأراضي الزراعية الخصبة والمجاري المائية والبحيرات والساحل المطل على البحر المتوسط. وتُعد دمنهور عاصمة المحافظة ومركزا مهما للإدارة والتعليم والتجارة والثقافة.">
 
                                 Beheira lies in the western part of Egypt's Nile Delta. Its landscape brings together fertile agricultural land, waterways, lakes and a Mediterranean coastline. Damanhur is the governorate's capital and an important centre for administration, education, trade and culture.
 
@@ -281,7 +320,7 @@
                             <p
                                 data-en="Rashid, also known internationally as Rosetta, is one of Beheira's best-known historic cities. It developed as an important port and trading town near the western branch of the Nile. Its streets preserve distinctive Ottoman-era houses, mosques, a traditional bathhouse and an old mill. The city is also internationally associated with the Rosetta Stone, discovered nearby in 1799. The stone carries inscriptions in hieroglyphic, Demotic and Ancient Greek, which helped scholars make major progress in understanding ancient Egyptian writing."
 
-                                data-ar="تعد رشيد واحدة من أشهر المدن التاريخية في البحيرة، وتعرف عالميا باسم روزيتا. ازدهرت باعتبارها ميناء ومدينة تجارية بالقرب من فرع النيل الغربي. وما زالت شوارعها تحتفظ بمنازل مميزة من العصر العثماني ومساجد وحمام تقليدي وطاحونة قديمة. وترتبط المدينة عالميا بحجر رشيد الذي عثر عليه بالقرب منها عام 1799. ويحمل الحجر نقوشا بالهيروغليفية والديموطيقية واليونانية القديمة، وكان له دور كبير في مساعدة العلماء على فهم الكتابة المصرية القديمة.">
+                                data-ar="تُعد رشيد واحدة من أشهر المدن التاريخية في البحيرة، وتُعرف عالميا باسم روزيتا. ازدهرت باعتبارها ميناء ومدينة تجارية بالقرب من فرع النيل الغربي. وما زالت شوارعها تحتفظ بمنازل مميزة من العصر العثماني ومساجد وحمام تقليدي وطاحونة قديمة. وترتبط المدينة عالميا بحجر رشيد الذي عُثر عليه بالقرب منها عام 1799. ويحمل الحجر نقوشا بالهيروغليفية والديموطيقية واليونانية القديمة، وكان له دور كبير في مساعدة العلماء على فهم الكتابة المصرية القديمة.">
 
                                 Rashid, also known internationally as Rosetta, is one of Beheira's best-known historic cities. It developed as an important port and trading town near the western branch of the Nile. Its streets preserve distinctive Ottoman-era houses, mosques, a traditional bathhouse and an old mill. The city is also internationally associated with the Rosetta Stone, discovered nearby in 1799. The stone carries inscriptions in hieroglyphic, Demotic and Ancient Greek, which helped scholars make major progress in understanding ancient Egyptian writing.
 
